@@ -33,6 +33,11 @@ public class Butaca
 
     public void Devolver()
     {
+
+        if (Estado == EstadoButaca.Ocupada)
+        {
+            Estado = EstadoButaca.Libre;
+        }
         
     }
 
