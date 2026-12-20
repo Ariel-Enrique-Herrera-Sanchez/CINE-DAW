@@ -1,21 +1,33 @@
 namespace Cine;
 
 public class Butaca
-{
+{ 
     private EstadoButaca Estado;
 
     public Butaca()
     {
         Estado = EstadoButaca.Libre;
     }
-    
-
-
-
-    public void Comprar()
+// Metodo para verificar si esta libre
+    public bool EstaLibre()
     {
-        
-        
+        if (Estado == EstadoButaca.Libre)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+
+    public void Compra()
+    {
+        if (Estado == EstadoButaca.Libre)
+        {
+            Estado = EstadoButaca.Ocupada;
+        }
     }
 
 
@@ -24,12 +36,23 @@ public class Butaca
         
     }
 
+    
     public override string ToString()
     {
-        return ($"{Estado}");
+        if (Estado == EstadoButaca.Libre)
+            return "L";
+        if (Estado == EstadoButaca.Ocupada)
+            return "O";
+        if (Estado == EstadoButaca.FueraServicio)
+            return "F";
+
+        return "[No valido]";
+    }
+
 
         
-    }
+
+    
     
     
     

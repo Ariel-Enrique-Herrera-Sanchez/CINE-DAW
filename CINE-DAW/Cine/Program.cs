@@ -1,5 +1,11 @@
 ﻿/*=======================================
- * CINE DAW
+ * CINE DAW 
  * ======================================
  */
-Console.WriteLine("Hello, World!");
+
+using Cine;
+
+Console.WriteLine("Bienvenido al cine Luis Vives");
+
+SalaCine Sala = new SalaCine();
+Sala.Iniciar();
