@@ -13,7 +13,7 @@ public class SalaCine
         _butacas = GeneradorDeDatos.Generar();
     }
 
-    //Intentamos llamar a listar
+    // Metodo que inicia al llamarse desde main
     public void Iniciar()
     {
 
@@ -27,7 +27,7 @@ public class SalaCine
             Console.WriteLine("0 SALIR");
             opcion = Console.ReadLine() ?? "";
             
-            
+            // Menu
             switch (opcion)
             {
               case"1":

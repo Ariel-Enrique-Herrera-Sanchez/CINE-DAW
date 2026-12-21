@@ -1,5 +1,5 @@
 namespace Cine;
-
+// Record en vez de clase mas corto.
 public record Entrada(string Coordenada, double Precio, DateTime Fecha){
 
     public override string ToString()
