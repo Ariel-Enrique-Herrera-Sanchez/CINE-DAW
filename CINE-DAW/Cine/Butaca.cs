@@ -20,6 +20,18 @@ public class Butaca
             return false;
         }
     }
+    // Metodo que verifica si esta ocupada
+    public bool EstaOcupada()
+    {
+        if (Estado == EstadoButaca.Ocupada)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
 
 
     public void Compra()
@@ -31,7 +43,7 @@ public class Butaca
     }
 
 
-    public void Devolver()
+    public void Devuelve()
     {
 
         if (Estado == EstadoButaca.Ocupada)
@@ -45,11 +57,11 @@ public class Butaca
     public override string ToString()
     {
         if (Estado == EstadoButaca.Libre)
-            return "L";
+            return "💺";
         if (Estado == EstadoButaca.Ocupada)
-            return "O";
+            return "⭕";
         if (Estado == EstadoButaca.FueraServicio)
-            return "F";
+            return "❌";
 
         return "[No valido]";
     }

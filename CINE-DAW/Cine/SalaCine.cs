@@ -1,4 +1,7 @@
+
+
 namespace Cine;
+
 
 public class SalaCine
 {
@@ -13,18 +16,45 @@ public class SalaCine
     //Intentamos llamar a listar
     public void Iniciar()
     {
-        Console.Write("Iniciando...");
-        this.Listar();
-        Console.Write("Comprando...");
-        this.Comprar();
-        Console.WriteLine();
-        this.Listar();
-        Console.WriteLine();
-        this.Comprar();
-        Console.WriteLine();
-        this.Listar();
-        
+
+        string opcion ;
+        do
+        {
+            Console.WriteLine("Eliga una opcion");
+            Console.WriteLine("1 COMPRAR ");
+            Console.WriteLine("2 DEVOLVER");
+            Console.WriteLine("3 LISTAR");
+            Console.WriteLine("0 SALIR");
+            opcion = Console.ReadLine() ?? "";
+            
+            
+            switch (opcion)
+            {
+              case"1":
+                  this.Comprar();
+                  break;
+              case"2":
+                  this.Devolver();
+                  break;
+              case"3":
+                  this.Listar();
+                  break;
+              case"0":
+                  Console.WriteLine("Saliendo");
+                  break;
+              default:
+                  Console.WriteLine("Opcion incorrecta");
+                  break;
+                      
+                  
+                  
+                
+             
+            }
+        } while (opcion != "0");
     }
+
+
 
     public void Listar()
     {
@@ -69,13 +99,14 @@ public class SalaCine
         {
             for (int j = 0; j < _butacas.GetLength(1); j++)
             {
-                if (_butacas[i, j].EstaLibre())
+                if (_butacas[i, j].EstaOcupada())
                 {
-                    _butacas[i, j].Devolver();
-                    Console.WriteLine("Su devolucion se ha realizado con exito");
+                    _butacas[i, j].Devuelve();
+                    return;
                 }
             }
         }
+        Console.WriteLine("Su devolucion se ha realizado con exito");
     }
 
     //
